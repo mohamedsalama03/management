@@ -1,0 +1,144 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="main.master.cs" Inherits="main" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+        <style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background-color: #f9f9fc; 
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    background: linear-gradient(45deg, #1e90ff, #00bcd4); 
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-top:-40px;
+}
+
+header h1 img {
+    max-width: 220px;
+    height: 200px;
+    padding-bottom:-50px;
+}
+
+header hr {
+    border: none;
+    height: 3px;
+    background: #ffffff;
+    margin: 10px auto;
+    width: 100%;
+
+    
+}
+
+/* Navigation Menu */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #1e90ff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+nav a.active {
+    border-bottom: 3px solid white;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+nav .icon img {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav .icon img:hover {
+    transform: scale(1.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Content Styling */
+form {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #ffffff; /* خلفية بيضاء داخلية */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    header h1 img {
+        max-width: 150px;
+    }
+}
+
+
+    </style>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body style="margin-top:0px;margin-right:0px;margin-left:0px;">
+    <form id="form1" runat="server">
+    <header>
+    <h1><img src="NewFolder1/IMG_6827-removebg-preview.png" class="auto-style1" /></h1>
+        <hr />
+    <nav>
+    <a href="mainpage.aspx" class='<%# Request.Path.Contains("mainpage.aspx") ? "active" : "" %>'><strong>الرئيسية</strong></a>
+    <a href="aboutus.aspx" class='<%# Request.Path.Contains("aboutus.aspx") ? "active" : "" %>'><strong>من نحن</strong></a>
+    <a href="staff.aspx" class='<%# Request.Path.Contains("staff.aspx") ? "active" : "" %>'><strong>التوظيف</strong></a>
+    <a href="contactus.aspx" class='<%# Request.Path.Contains("contactus.aspx") ? "active" : "" %>'><strong>اتصل بنا</strong></a>
+</nav>
+
+         <hr style="margin-top:20px;" />
+</header>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+    </form>
+</body>
+</html>
